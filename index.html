@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHITTY ROLL // Geometry Dash</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap');
+:root{--bg:#080808;--panel:#141414;--white:#f5f5f5;--soft:#c9c9c9;--muted:#929292;--line:#555;--dark:#050505}
+*{box-sizing:border-box}html{background:#050505}body{margin:0;min-height:100vh;color:var(--white);background:radial-gradient(ellipse at 50% -12%,#777 0%,#353535 13%,transparent 42%),radial-gradient(ellipse at 4% 42%,#353535 0%,transparent 35%),radial-gradient(ellipse at 96% 72%,#292929 0%,transparent 38%),radial-gradient(ellipse at 50% 110%,#555 0%,transparent 45%),linear-gradient(135deg,#030303 0%,#101010 28%,#252525 52%,#090909 76%,#020202 100%);background-attachment:fixed;color:var(--white);font-family:Rajdhani,Arial,sans-serif;overflow-x:hidden;isolation:isolate}
+body:before{content:"";position:fixed;inset:-25%;pointer-events:none;z-index:-1;background:conic-gradient(from 25deg at 50% 50%,transparent 0deg,#ffffff0b 45deg,transparent 95deg,#ffffff12 155deg,transparent 220deg,#ffffff09 285deg,transparent 360deg);filter:blur(75px);animation:ambient-drift 32s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.15;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px),repeating-linear-gradient(135deg,transparent 0 110px,#fff 111px 112px,transparent 113px 220px);background-size:38px 38px,38px 38px,auto;mask-image:radial-gradient(ellipse at center,black 10%,transparent 88%)}
+@keyframes ambient-drift{0%{transform:translate3d(-3%,0,0) rotate(-8deg) scale(1)}100%{transform:translate3d(3%,2%,0) rotate(9deg) scale(1.13)}}
+#petal-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}.petal{position:absolute;top:-35px;width:13px;height:19px;border-radius:90% 8% 90% 8%;background:linear-gradient(135deg,#fff 0%,#e8e8e8 42%,#8d8d8d 100%);opacity:.82;filter:drop-shadow(0 0 7px #fff9);animation:petal-fall linear infinite}.petal:after{content:"";position:absolute;width:1px;height:13px;background:#777;left:6px;top:3px;transform:rotate(-25deg);opacity:.8}.petal:nth-child(3n){width:9px;height:14px;filter:drop-shadow(0 0 10px #fff9)}.petal:nth-child(4n){background:linear-gradient(135deg,#fff,#aaa 75%,#555)}@keyframes petal-fall{0%{transform:translate3d(0,-7vh,0) rotate(0deg) scale(.65);opacity:0}10%{opacity:.9}35%{transform:translate3d(65px,36vh,0) rotate(150deg) scale(1)}68%{transform:translate3d(-45px,72vh,0) rotate(340deg) scale(.82)}90%{opacity:.72}100%{transform:translate3d(35px,112vh,0) rotate(560deg) scale(.55);opacity:0}}
+header{max-width:1100px;margin:auto;padding:26px 22px 8px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}.brand{font:900 clamp(18px,4vw,27px) Orbitron;letter-spacing:2px;text-shadow:0 0 16px #fff5}.brand span{color:#bdbdbd}.tag{font:800 11px Orbitron;letter-spacing:2px;color:#cfcfcf}
+main{max-width:1100px;margin:18px auto;padding:0 22px 45px;position:relative;z-index:1}.hero{text-align:center;margin:20px 0 26px}.hero h1{font:900 clamp(28px,6vw,50px) Orbitron;margin:0 0 8px;text-shadow:0 5px 0 #333,0 0 25px #fff3}.hero h1 em{font-style:normal;color:#d6d6d6}.hero p{color:var(--muted);font-size:19px;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:18px}.panel{background:linear-gradient(145deg,#ffffff1c 0%,#292929dc 24%,#090909ed 72%,#ffffff0d 100%);backdrop-filter:blur(18px) saturate(125%);border:1px solid #ffffff55;border-radius:18px;box-shadow:0 12px 0 #000,0 24px 65px #000c,0 0 35px #ffffff12,inset 0 1px 0 #ffffff66,inset 0 0 35px #ffffff0c;padding:21px;position:relative;overflow:hidden}.panel:after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(118deg,#ffffff20,transparent 24%,transparent 70%,#ffffff0c);opacity:.9}.panel:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 20%,#ffffff09 48%,transparent 70%);transform:translateX(-120%);animation:panel-sheen 12s ease-in-out infinite}@keyframes panel-sheen{0%,55%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+.result-panel{min-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.orbit{width:116px;height:116px;position:relative;display:grid;place-items:center;margin-bottom:18px;filter:drop-shadow(0 0 16px #fff3)}.orbit:before,.orbit:after{content:"";position:absolute;inset:8px;border:1px solid #ffffff9c;border-radius:50%;box-shadow:0 0 18px #fff3,inset 0 0 18px #fff1;animation:orbit-turn 8s linear infinite}.orbit:after{inset:22px;border-style:dashed;border-color:#aaa;animation:orbit-turn 13s linear infinite reverse}.orbit-core{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#aaa 55%,#444);box-shadow:0 0 18px #fff,0 0 40px #fff6;animation:core-breathe 3.2s ease-in-out infinite}.orbit-spark{position:absolute;width:8px;height:8px;top:7px;left:54px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px #fff9;transform-origin:4px 51px;animation:orbit-turn 5s linear infinite}.rolling .orbit:before{animation-duration:2.1s}.rolling .orbit:after{animation-duration:3.4s}.rolling .orbit-core{animation-duration:.8s}@keyframes orbit-turn{to{transform:rotate(360deg)}}@keyframes core-breathe{0%,100%{transform:scale(.82);opacity:.75}50%{transform:scale(1.16);opacity:1}}.difficulty{display:inline-flex;align-items:center;gap:9px}.difficulty img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 0 7px #fff8)}.id-copy{font:800 11px Orbitron;color:#ddd;background:#ffffff0b;border:1px solid #ffffff35;border-radius:6px;padding:8px 12px;margin-top:8px;cursor:pointer;transition:background .25s,transform .25s}.id-copy:hover{background:#ffffff20;transform:translateY(-2px)}.id-copy:active{transform:scale(.96)}
+.kicker{font:800 11px Orbitron;letter-spacing:2.5px;color:#bdbdbd}.level-name{font:900 clamp(23px,5vw,39px) Orbitron;margin:10px 0 4px;overflow-wrap:anywhere;text-shadow:0 0 18px #fff3}.creator{font-size:18px;color:var(--muted)}.difficulty{font:900 12px Orbitron;letter-spacing:2px;padding:8px 14px;border-radius:7px;margin:12px 0;background:#fff0;border:1px solid #ddd;color:#eee}.stats{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:15px}.stats b{color:#fff}.actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:22px}.btn{border:1px solid #aaa;border-radius:6px;padding:13px 18px;font:900 12px Orbitron;letter-spacing:1px;cursor:pointer;transition:.16s;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}.btn:hover{transform:translateY(-2px);filter:brightness(1.2)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}.primary{color:#090909;background:linear-gradient(100deg,#fff,#bdbdbd);box-shadow:0 0 18px #fff2}.secondary{color:#fff;background:linear-gradient(100deg,#292929,#555);border:1px solid #aaa}.skip{color:#fff;background:linear-gradient(100deg,#555,#222);box-shadow:0 0 16px #fff1}
+.side{display:flex;flex-direction:column;gap:18px}.progress-big{font:900 45px Orbitron;color:#f4f4f4;margin:7px 0}.bar{height:11px;border-radius:20px;background:#333;overflow:hidden;margin:12px 0}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#777,#fff);box-shadow:0 0 12px #fff8;transition:width .4s}.hint{color:var(--muted);font-size:15px;line-height:1.45}.entry{display:flex;gap:8px;margin-top:13px}.entry input{width:100%;min-width:0;background:#090909;border:1px solid #777;color:white;border-radius:7px;padding:12px;font:800 18px Orbitron;outline:none}.entry input:focus{border-color:#fff;box-shadow:0 0 12px #fff3}.history-head{display:flex;justify-content:space-between;align-items:center}.history{display:flex;flex-direction:column;gap:8px;margin-top:14px;max-height:300px;overflow:auto}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:7px;background:#ffffff09;border:1px solid #ffffff24}.item small{display:block;color:var(--muted)}.item strong{font:700 11px Orbitron}.empty{color:var(--muted);text-align:center;padding:22px 5px}.foot{color:#888;text-align:center;font-size:13px;margin:22px 0 0}.notice{font-size:13px;color:#aaa;margin-top:12px;line-height:1.4}.error{color:#eee}.skipcount{color:#ddd;font:900 12px Orbitron;margin-top:9px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.result-panel{min-height:390px}header{padding-top:18px}.tag{display:none}.panel{padding:17px}}
+@media(prefers-reduced-motion:reduce){.petal{animation-duration:30s!important}.rolling .orbit:before,.rolling .orbit:after,.rolling .orbit-core,.rolling .orbit-spark{animation:none}}
+
+/* VISUAL UPGRADE: sharper monochrome arcade look */
+body{background:radial-gradient(ellipse at 50% 5%,#777 0%,#252525 12%,transparent 42%),radial-gradient(ellipse at 0% 85%,#555 0%,transparent 36%),radial-gradient(ellipse at 100% 20%,#444 0%,transparent 34%),linear-gradient(125deg,#000 0%,#101010 24%,#383838 48%,#080808 73%,#000 100%);background-size:140% 140%;animation:bg-shift 18s ease-in-out infinite alternate}
+@keyframes bg-shift{0%{background-position:0% 0%,0% 100%,100% 0%,0% 50%}100%{background-position:100% 20%,30% 80%,70% 20%,100% 50%}}
+body:before{inset:-40%;background:conic-gradient(from 0deg,transparent,#fff2,transparent 25%,#fff1,transparent 55%,#fff3,transparent);filter:blur(95px);animation:ambient-drift 19s ease-in-out infinite alternate}
+body:after{opacity:.23;background-size:28px 28px,28px 28px,auto;mask-image:radial-gradient(ellipse at center,black 0%,transparent 95%)}
+.panel{border:1px solid #ffffff70;background:linear-gradient(135deg,#ffffff22 0%,#303030e8 20%,#050505f5 65%,#ffffff15 100%);box-shadow:0 14px 0 #000,0 30px 90px #000,0 0 55px #fff2,inset 0 1px 0 #fff9,inset 0 0 45px #fff2;border-radius:22px}
+.hero h1{text-shadow:0 3px 0 #555,0 0 12px #fff,0 0 38px #fff7;letter-spacing:3px}
+.orbit{width:116px;height:116px}.difficulty{display:inline-flex;align-items:center;gap:9px}.difficulty img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 0 7px #fff8)}.id-copy{font:800 11px Orbitron;color:#ddd;background:#ffffff0b;border:1px solid #ffffff35;border-radius:6px;padding:8px 12px;margin-top:8px;cursor:pointer;transition:background .25s,transform .25s}.id-copy:hover{background:#ffffff20;transform:translateY(-2px)}
+.btn{position:relative;overflow:hidden;box-shadow:0 5px 0 #000,0 0 20px #fff2;transition:transform .12s,filter .12s,box-shadow .12s}
+.btn:active{transform:translateY(3px) scale(.96);box-shadow:0 1px 0 #000,0 0 32px #fff9;filter:brightness(1.35)}
+.primary{background:linear-gradient(120deg,#fff 0%,#aaa 42%,#fff 70%,#777 100%);background-size:220% 100%;animation:button-shine 4s linear infinite}
+@keyframes button-shine{to{background-position:220% 0}}
+.panel:focus-within{box-shadow:0 14px 0 #000,0 30px 90px #000,0 0 65px #fff3,inset 0 1px 0 #fff9}
+#fx-layer{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden;contain:strict}
+.fx-bubble{position:absolute;width:var(--size);height:var(--size);left:var(--x);top:var(--y);border:1px solid #fff9;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff9 0 7%,#ffffff36 18%,#ffffff08 58%,transparent 72%);box-shadow:inset -2px -3px 7px #fff3,0 0 12px #fff4;animation:bubble-rise var(--dur) cubic-bezier(.16,.72,.25,1) forwards;will-change:transform,opacity}
+@keyframes bubble-rise{0%{transform:translate3d(0,0,0) scale(.25);opacity:0}12%{opacity:.9}65%{opacity:.7}100%{transform:translate3d(var(--bx),var(--by),0) scale(1.08);opacity:0}}
+.fx-ring{position:absolute;width:18px;height:18px;border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%);animation:ring-pop .55s ease-out forwards;box-shadow:0 0 16px #fff}
+@keyframes ring-pop{to{width:150px;height:150px;opacity:0;border-width:1px}}
+.fx-dot{position:absolute;width:5px;height:5px;background:#fff;border-radius:50%;box-shadow:0 0 12px #fff;animation:dot-burst .75s cubic-bezier(.16,.8,.25,1) forwards;will-change:transform,opacity}
+@keyframes dot-burst{to{transform:translate(var(--dx),var(--dy)) rotate(220deg) scale(0);opacity:0}}
+.flash{animation:screen-flash .28s ease-out}
+@keyframes screen-flash{0%{filter:brightness(1.45)}100%{filter:brightness(1)}}
+.panel{transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s,border-color .55s}
+.panel:hover{transform:translateY(-3px);border-color:#ffffffa8;box-shadow:0 17px 0 #000,0 34px 95px #000,0 0 65px #fff2,inset 0 1px 0 #fff9}
+.cube{transition:transform .7s cubic-bezier(.2,.9,.2,1),box-shadow .7s}
+.level-name{transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.btn{transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s,box-shadow .22s}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.petal{background:linear-gradient(135deg,#fff 0%,#f1f1f1 45%,#777 100%);filter:drop-shadow(0 0 9px #fff);width:15px;height:21px}
+@media(max-width:760px){.hero{margin-top:12px}.hero p{font-size:16px}.orbit{width:96px;height:96px}.orbit-spark{left:44px;transform-origin:4px 41px}}
+</style></head>
+<body>
+<div id="petal-layer" aria-hidden="true"></div><div id="fx-layer" aria-hidden="true"></div>
+<header><div class="brand">GD <span>SHITTY</span> ROLL</div><div class="tag">RANDOM LEVEL CHALLENGE</div></header>
+<main><section class="hero"><h1>ROLL YOUR <em>SHITTY</em></h1><p>Каждый пройденный уровень повышает цель на +1%</p></section>
+<div class="grid">
+<section class="panel result-panel" id="result">
+<div class="orbit" aria-hidden="true"><span class="orbit-spark"></span><span class="orbit-core"></span></div>
+<div class="kicker" id="state">READY?</div><div class="level-name" id="name">ТВОЙ SHITTY ЖДЁТ</div><div class="creator" id="creator">Нажми ROLL SHITTY, чтобы начать</div><div id="diff" class="difficulty">??? SHITTY</div><button id="copyId" class="id-copy" type="button" hidden>КОПИРОВАТЬ ID</button>
+<div class="stats" id="stats"><span>Уровень: <b>—</b></span><span>Цель: <b>1%</b></span></div>
+<div class="actions"><button class="btn primary" id="roll">▶ ROLL SHITTY</button><button class="btn skip" id="skip" disabled>SKIP (3)</button><button class="btn secondary" id="open" disabled>ОТКРЫТЬ ↗</button></div>
+<div class="skipcount" id="skipcount">ОСТАЛОСЬ СКИПОВ: 3 / 3</div><div class="notice" id="message">Ищем уровни с названием, содержащим “shitty”.</div>
+</section>
+<aside class="side">
+<section class="panel"><div class="kicker">ТВОЯ ТЕКУЩАЯ ЦЕЛЬ</div><div class="progress-big" id="target">1%</div><div class="bar"><span id="bar"></span></div><div class="hint" id="progressText">Начни с 1% на первом уровне.</div>
+<div class="kicker" style="margin-top:20px">ТВОЙ ПРОЦЕНТ</div><div class="entry"><input id="percent" type="number" min="0" max="100" placeholder="Например, 1" disabled><button class="btn primary" id="next" disabled>ДАЛЕЕ</button></div><div class="notice" id="saveMsg">Введи процент прохождения. Если цель достигнута, следующий уровень выпадет автоматически.</div></section>
+<section class="panel"><div class="history-head"><div class="kicker">ИСТОРИЯ</div><button class="btn secondary" id="reset" style="padding:8px 10px;font-size:10px">СБРОС</button></div><div class="history" id="history"><div class="empty">Пока пусто</div></div></section>
+</aside></div><div class="foot">Fan-made Geometry Dash challenge • Shitty is a community term, not an official difficulty</div>
+</main>
+<script>
+const petalLayer=document.getElementById('petal-layer');
+for(let i=0;i<38;i++){const petal=document.createElement('span');petal.className='petal';petal.style.left=(Math.random()*100)+'%';petal.style.animationDuration=(11+Math.random()*17)+'s';petal.style.animationDelay=(-Math.random()*28)+'s';petal.style.opacity=(.35+Math.random()*.55);petal.style.transform='scale('+(0.5+Math.random()*.9)+')';petalLayer.appendChild(petal);}
+// Lightweight synthesized arcade sounds (no external audio files required).
+let audioCtx=null;
+function playTone(freq=520,duration=.075,type='square',volume=.035,slide=1){
+ try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,audioCtx.currentTime);osc.frequency.exponentialRampToValueAtTime(Math.max(45,freq*slide),audioCtx.currentTime+duration);gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration);
+ }catch(e){}
+}
+function sfx(name){if(name==='click'){playTone(620,.055,'square',.025,.72)}else if(name==='roll'){playTone(260,.16,'sawtooth',.025,2.1);setTimeout(()=>playTone(780,.12,'square',.025,1.3),120)}else if(name==='win'){playTone(523,.12,'triangle',.04,1.25);setTimeout(()=>playTone(659,.13,'triangle',.04,1.25),110);setTimeout(()=>playTone(784,.2,'triangle',.04,1.4),220)}else if(name==='skip'){playTone(430,.1,'square',.03,.5)}else if(name==='error'){playTone(180,.2,'sawtooth',.035,.65)}}
+function burstAt(x,y){const layer=$('fx-layer');const ring=document.createElement('i');ring.className='fx-ring';ring.style.left=x+'px';ring.style.top=y+'px';layer.appendChild(ring);for(let i=0;i<14;i++){const d=document.createElement('i');d.className='fx-dot';d.style.left=x+'px';d.style.top=y+'px';const a=Math.PI*2*i/14,dist=28+Math.random()*58;d.style.setProperty('--dx',Math.cos(a)*dist+'px');d.style.setProperty('--dy',Math.sin(a)*dist+'px');layer.appendChild(d);setTimeout(()=>d.remove(),800)}for(let i=0;i<13;i++){const b=document.createElement('i');b.className='fx-bubble';const size=7+Math.random()*19,angle=Math.random()*Math.PI*2,dist=24+Math.random()*66;b.style.setProperty('--size',size+'px');b.style.setProperty('--x',(x-size/2)+'px');b.style.setProperty('--y',(y-size/2)+'px');b.style.setProperty('--bx',(Math.cos(angle)*dist)+'px');b.style.setProperty('--by',(-28-Math.random()*100)+'px');b.style.setProperty('--dur',(650+Math.random()*650)+'ms');layer.appendChild(b);setTimeout(()=>b.remove(),1400)}setTimeout(()=>ring.remove(),600);document.body.classList.remove('flash');void document.body.offsetWidth;document.body.classList.add('flash')}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.btn');if(!b||b.disabled)return;sfx('click');burstAt(e.clientX,e.clientY)});
+
+const SEARCH='https://gdbrowser.com/api/search/shitty?count=500&page=';
+// Keep the full search capped, but use a wider worker pool and cache the result locally.
+const MAX_PAGES=1000;
+const WORKERS=16;
+const CACHE_KEY='gdShittyCatalogCacheV2';
+const CACHE_TTL=12*60*60*1000;
+let data=JSON.parse(localStorage.getItem('gdShittyRollSave')||'null')||{target:1,current:null,history:[],skips:3,seen:[]};let busy=false;let pool=[];
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem('gdShittyRollSave',JSON.stringify(data));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){ $('target').textContent=data.target+'%';$('progressText').textContent=data.current?`Уровень: ${data.current.name}. Нужно минимум ${data.target}%.`:'Начни с 1% на первом уровне.';$('bar').style.width=Math.min(100,(data.target-1)/99*100)+'%';$('roll').disabled=busy||!!data.current;$('skip').disabled=busy||!data.current||data.skips<=0;$('percent').disabled=!data.current||busy;$('next').disabled=!data.current||busy;$('percent').value=data.current?.progress??'';$('skip').textContent=`SKIP (${data.skips})`;$('skipcount').textContent=`ОСТАЛОСЬ СКИПОВ: ${data.skips} / 3`;$('history').innerHTML=data.history.length?data.history.slice().reverse().map(x=>`<div class="item"><div><strong>${esc(x.name)}</strong><small>${esc(x.result)} · ID ${esc(x.id)}</small></div><b>${x.progress}%</b></div>`).join(''):'<div class="empty">Пока пусто</div>';if(data.current){showLevel(data.current);$('state').textContent='ТЕКУЩИЙ SHITTY';}}
+function difficultyImage(level){
+ const face=level.difficultyFace||level.difficultyface||level.partialDiff||'';
+ const safe=String(face).trim().replace(/[^a-zA-Z0-9_-]/g,'');
+ return safe?`https://gdbrowser.com/assets/difficulties/${encodeURIComponent(safe)}.png`:'';
+}
+function showLevel(l){
+ $('name').textContent=l.name;$('creator').textContent='by '+(l.author||'Unknown creator');
+ const icon=difficultyImage(l);
+ $('diff').innerHTML=(icon?`<img src="${icon}" alt="Difficulty" onerror="this.hidden=true">`:'')+`<span>${esc(l.difficulty||'RATED')} · SHITTY</span>`;
+ $('stats').innerHTML=`<span>ID: <b>${esc(l.id)}</b></span><span>Цель: <b>${data.target}%</b></span><span>Лайки: <b>${Number(l.likes||0).toLocaleString('ru-RU')}</b></span>`;
+ $('copyId').hidden=false;$('copyId').onclick=()=>copyLevelId(l.id);
+ $('open').disabled=false;$('open').onclick=()=>window.open('https://gdbrowser.com/'+encodeURIComponent(l.id),'_blank','noopener');
+}
+async function copyLevelId(id){
+ let copied=false;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(String(id));copied=true;}}catch(e){}
+ if(!copied){const field=document.createElement('textarea');field.value=String(id);field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();try{copied=document.execCommand('copy');}catch(e){}field.remove();}
+ $('copyId').textContent=copied?'ID СКОПИРОВАН ✓':'КОПИРОВАТЬ ID';
+ if(copied)$('message').textContent=`ID ${id} автоматически скопирован.`;
+ else $('message').textContent='Браузер не разрешил автоматическое копирование. Нажми «КОПИРОВАТЬ ID».';
+}
+async function fetchSearchPage(page){
+ let lastError;
+ for(let attempt=1;attempt<=2;attempt++){
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),9000);
+  try{
+   const res=await fetch(SEARCH+page,{signal:controller.signal,cache:'force-cache'});
+   if(!res.ok)throw new Error('HTTP '+res.status);
+   const raw=await res.json();
+   const arr=Array.isArray(raw)?raw:(Array.isArray(raw.levels)?raw.levels:(Array.isArray(raw.results)?raw.results:(Array.isArray(raw.data)?raw.data:[])));
+   return {items:arr,meta:Array.isArray(raw)?(raw[0]||{}):raw};
+  }catch(e){lastError=e;}finally{clearTimeout(timer);}
+  if(attempt<2)await new Promise(r=>setTimeout(r,250));
+ }
+ throw new Error('Страница '+page+': '+(lastError?.name==='AbortError'?'тайм-аут':lastError?.message||'ошибка загрузки'));
+}
+async function loadPool(){
+ if(pool.length)return pool;
+ // A successful catalog is reused for 12 hours, so the 1000-page scan is not repeated on every visit.
+ try{const cached=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(cached&&Date.now()-cached.savedAt<CACHE_TTL&&Array.isArray(cached.items)&&cached.items.length){pool=cached.items;$('message').textContent=`Каталог из кэша: ${pool.length} уровней. Повторный поиск не нужен.`;return pool;}}catch(e){}
+ $('message').textContent='Подключаемся к каталогу Shitty...';
+ const first=await fetchSearchPage(0);
+ if(!first.items.length)throw new Error('Первая страница поиска пуста. Возможно, GDBrowser временно не отвечает.');
+ const meta=first.meta||{};let pageCount=Number(meta.pages||meta.totalPages||meta.total_pages||meta.pageCount||0);
+ if((!Number.isFinite(pageCount)||pageCount<1) && Number(meta.results||meta.totalResults||meta.total_results)>0)pageCount=Math.ceil(Number(meta.results||meta.totalResults||meta.total_results)/500);
+ // If the API omits pagination metadata, don't blindly launch a 1000-page crawl.
+ if(!Number.isFinite(pageCount)||pageCount<1)pageCount=1;
+ pageCount=Math.min(MAX_PAGES,Math.max(1,Math.floor(pageCount)));
+ const unique=new Map();const addItems=items=>{for(const x of items){if(x&&x.id&&x.name&&/shitty/i.test(String(x.name)))unique.set(String(x.id),x);}};
+ addItems(first.items);
+ let completed=1,failed=[];let nextPage=1;let lastPaint=0;
+ const updateProgress=()=>{const now=Date.now();if(now-lastPaint>180||completed===pageCount){lastPaint=now;$('message').textContent=`Загружено ${completed} / ${pageCount} страниц · найдено ${unique.size} уровней${failed.length?' · ошибок: '+failed.length:''}`;}};
+ updateProgress();
+ async function worker(){
+  while(true){const page=nextPage++;if(page>=pageCount)return;
+   try{const result=await fetchSearchPage(page);addItems(result.items);}
+   catch(e){failed.push(page);}
+   completed++;updateProgress();
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(WORKERS,Math.max(0,pageCount-1))},()=>worker()));
+ if(failed.length){
+  $('message').textContent=`Повторяем ${failed.length} неудачных страниц...`;
+  const retry=failed.splice(0);let retryIndex=0,stillFailed=[];
+  async function retryWorker(){while(true){const page=retry[retryIndex++];if(page===undefined)return;try{const result=await fetchSearchPage(page);addItems(result.items);}catch(e){stillFailed.push(page);}}}
+  await Promise.all(Array.from({length:Math.min(6,retry.length)},()=>retryWorker()));failed=stillFailed;
+ }
+ pool=[...unique.values()];
+ if(!pool.length)throw new Error('Не удалось найти уровни с “shitty”. Проверь соединение или попробуй позже.');
+ try{localStorage.setItem(CACHE_KEY,JSON.stringify({savedAt:Date.now(),items:pool}));}catch(e){}
+ $('message').textContent=`Готово! Найдено ${pool.length} уникальных уровней из ${pageCount} страниц${failed.length?' · не загрузилось страниц: '+failed.length:''}. Каталог сохранён на 12 часов.`;
+ return pool;
+}
+async function roll(){if(busy||data.current)return;sfx('roll');busy=true;$('result').classList.add('rolling');$('state').textContent='SEARCHING...';$('message').textContent='Загружаем все результаты поиска и выбираем случайный уровень...';$('message').className='notice';render();try{const arr=await loadPool();let choices=arr.filter(x=>!data.seen.includes(String(x.id)));if(!choices.length){data.seen=[];choices=arr;}const level=choices[Math.floor(Math.random()*choices.length)];data.seen.push(String(level.id));data.current={...level,progress:0};$('message').textContent=`Выпал случайный уровень из ${arr.length} найденных! Добейся ${data.target}% и нажми ДАЛЕЕ.`;persist();await copyLevelId(level.id);}catch(e){sfx('error');$('message').textContent=e.message;$('message').className='notice error';}finally{busy=false;$('result').classList.remove('rolling');render();}}
+async function skipLevel(){if(busy||!data.current||data.skips<=0)return;sfx('skip');const old=data.current;data.history.push({...old,progress:old.progress||0,result:'SKIPPED'});data.current=null;data.skips--;persist();$('open').disabled=true;$('message').textContent='Скип использован. Ищем следующий уровень...';await roll();}
+async function nextLevel(){if(!data.current||busy)return;const v=Number($('percent').value);if(!Number.isInteger(v)||v<0||v>100){$('saveMsg').textContent='Введи целое число от 0 до 100.';return;}data.current.progress=v;if(v<data.target){$('saveMsg').textContent=`Пока ${v}%. Нужно ещё ${data.target-v}% до цели.`;persist();return;}sfx('win');const cleared={...data.current,progress:v,result:'COMPLETED'};data.history.push(cleared);data.current=null;data.target=Math.min(100,data.target+1);persist();$('open').disabled=true;$('saveMsg').textContent=`Цель выполнена! Следующая цель: ${data.target}%. Роллим новый уровень...`;$('message').textContent='LEVEL COMPLETED!';await roll();}
+$('roll').addEventListener('click',roll);$('skip').addEventListener('click',skipLevel);$('next').addEventListener('click',nextLevel);$('percent').addEventListener('keydown',e=>{if(e.key==='Enter')nextLevel()});$('reset').addEventListener('click',()=>{if(confirm('Сбросить прогресс, историю и все 3 скипа?')){data={target:1,current:null,history:[],skips:3,seen:[]};pool=[];localStorage.removeItem('gdShittyRollSave');localStorage.removeItem(CACHE_KEY);$('name').textContent='ТВОЙ SHITTY ЖДЁТ';$('creator').textContent='Нажми ROLL SHITTY, чтобы начать';$('diff').textContent='??? SHITTY';$('diff').className='difficulty';$('copyId').hidden=true;$('stats').innerHTML='Уровень: — · Цель: 1%';$('state').textContent='READY?';$('open').disabled=true;$('saveMsg').textContent='Введи процент прохождения. Если цель достигнута, следующий уровень выпадет автоматически.';$('message').textContent='Ищем уровни с названием, содержащим “shitty”.';persist();}});render();
+</script></body></html>
